@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--gr);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--r);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--y);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.card:hover { border-color: rgba(255,208,0,.22); transform: translateY(-4px); }
+.card:hover::after { transform: scaleX(1); }
+.icon { font-size: 1.8rem; margin-bottom: 13px; display: block; }
+.title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 0.93rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.text { font-size: 0.86rem; color: #999; line-height: 1.65; }

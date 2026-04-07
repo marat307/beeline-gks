@@ -1,0 +1,153 @@
+.section { background: rgba(255,255,255,.013); }
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.tabBtn {
+  padding: 9px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: transparent;
+  color: var(--mu);
+  font-family: 'Golos Text', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tabBtn:hover { border-color: var(--y); color: var(--y); }
+.tabBtn.active { background: var(--y); color: var(--bk); border-color: var(--y); }
+
+.simBanner {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(255,208,0,.12), rgba(255,208,0,.03));
+  border: 1px solid rgba(255,208,0,.35);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+}
+.simIcon { font-size: 2rem; flex-shrink: 0; }
+.simTitle {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 7px;
+  color: var(--wh);
+}
+.simText { font-size: 0.85rem; color: #bbb; line-height: 1.7; }
+.simText strong { color: var(--y); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 17px;
+}
+
+/* ── TARIFF CARD ── */
+.card {
+  background: var(--gr);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r);
+  padding: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.card:hover { border-color: rgba(255,208,0,.3); transform: translateY(-3px); }
+.card.featured {
+  border-color: var(--y);
+  background: linear-gradient(135deg, rgba(255,208,0,.08), var(--gr) 60%);
+}
+.featBadge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--y);
+  color: var(--bk);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 50px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.name {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  color: var(--y);
+  margin-bottom: 5px;
+}
+.region { font-size: 0.7rem; color: var(--mu); margin-bottom: 16px; }
+.priceRow { display: flex; align-items: baseline; gap: 4px; margin-bottom: 4px; }
+.price {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.priceUnit { font-size: 0.8rem; color: var(--mu); }
+.promo { font-size: 0.8rem; color: var(--green); margin-bottom: 16px; font-weight: 600; }
+.promoEmpty { margin-bottom: 16px; }
+
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: #ccc;
+}
+.features li::before {
+  content: '✓';
+  color: var(--y);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.features li.na { color: #555; }
+.features li.na::before { content: '—'; color: #444; }
+
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 12px;
+  border-radius: 11px;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, transform 0.2s;
+  background: var(--y);
+  color: var(--bk);
+}
+.btn:hover { background: var(--yd); transform: scale(1.02); }
+
+.card:not(.featured) .btn {
+  background: transparent;
+  border: 1px solid rgba(255,208,0,.4);
+  color: var(--y);
+}
+.card:not(.featured) .btn:hover { background: rgba(255,208,0,.1); }
