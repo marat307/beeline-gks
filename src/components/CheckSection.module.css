@@ -1,4 +1,4 @@
-.section { /* inherits from global .section */ }
+.section { /* inherits padding from global .section */ }
 
 .box {
   background: linear-gradient(135deg, rgba(255,208,0,.07), rgba(255,208,0,.02));
@@ -11,7 +11,9 @@
   align-items: start;
 }
 
+/* ── LEFT ── */
 .left {}
+
 .title {
   font-family: 'Unbounded', sans-serif;
   font-weight: 900;
@@ -20,26 +22,81 @@
   line-height: 1.15;
   margin-bottom: 14px;
 }
-.sub { color: #999; font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+.sub {
+  color: #999;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.feature {
+  font-size: 0.88rem;
+  color: #aaa;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.check {
+  color: var(--y);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
 
-.features { display: flex; flex-direction: column; gap: 10px; }
-.feature { font-size: 0.88rem; color: #aaa; display: flex; align-items: center; gap: 10px; }
-.check { color: var(--y); font-weight: 700; flex-shrink: 0; }
-
+/* ── RIGHT ── */
 .right {}
 
-/* SUCCESS STATE */
-.success { text-align: center; padding: 36px 14px; }
-.successIcon { font-size: 3rem; margin-bottom: 14px; }
+.validationError {
+  background: rgba(248,113,113,.1);
+  border: 1px solid rgba(248,113,113,.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: #f87171;
+  margin-bottom: 10px;
+}
+
+/* ── SUCCESS ── */
+.success {
+  text-align: center;
+  padding: 24px 8px;
+}
+.successIcon {
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
 .successTitle {
   font-family: 'Unbounded', sans-serif;
   font-weight: 900;
   font-size: 1.3rem;
   color: var(--y);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
-.successText { color: #999; font-size: 0.88rem; line-height: 1.7; }
+.successText {
+  color: #999;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.successReset {
+  margin-top: 24px;
+  background: transparent;
+  border: 1px solid rgba(255,208,0,.3);
+  color: var(--y);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-family: 'Golos Text', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.successReset:hover { background: rgba(255,208,0,.08); }
 
+/* ── RESPONSIVE ── */
 @media (max-width: 920px) {
   .box {
     grid-template-columns: 1fr;

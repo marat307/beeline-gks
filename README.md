@@ -1,130 +1,133 @@
 # 🐝 bee-net — Домашний интернет Билайн
 
-Сайт-визитка для подключения домашнего интернета Билайн в Москве и МО.
-React + Vite, деплой на Vercel, данные хранятся в localStorage.
+React + Vite · Vercel · Dadata · Google Sheets
 
 ---
 
 ## Быстрый старт локально
 
 ```bash
-# 1. Установить зависимости
 npm install
-
-# 2. Создать файл окружения
-cp .env.example .env
-# Заполните токены в .env (см. ниже)
-
-# 3. Запустить dev-сервер
-npm run dev
-# → http://localhost:5173
+cp .env.example .env   # заполните DADATA_TOKEN и APPS_SCRIPT_URL
+npm run dev            # → http://localhost:5173
 ```
+
+> **Важно:** для локального тестирования API-функций установите Vercel CLI:
+> ```bash
+> npm i -g vercel
+> vercel dev   # вместо npm run dev — запускает и фронт, и /api/*
+> ```
 
 ---
 
-## Деплой на Vercel (5 минут)
+## Деплой на Vercel (первый раз)
 
-### Шаг 1 — Загрузить на GitHub
+### 1. Загрузить на GitHub
 ```bash
 git init
 git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/ВАШ_АККАУНТ/bee-net.git
+git commit -m "initial commit"
+# Создайте репозиторий на github.com, затем:
+git remote add origin https://github.com/ВАШ_НИК/bee-net.git
 git push -u origin main
 ```
 
-### Шаг 2 — Подключить Vercel
-1. Зайти на [vercel.com](https://vercel.com) → Sign up (бесплатно)
-2. **Add New Project** → импортировать репозиторий `bee-net`
+### 2. Подключить к Vercel
+1. [vercel.com](https://vercel.com) → **Add New Project**
+2. Выбрать репозиторий `bee-net`
 3. Framework: **Vite** (определится автоматически)
-4. Нажать **Deploy** — сайт будет на `bee-net-xxx.vercel.app`
+4. **Deploy** → сайт появится на `bee-net-xxx.vercel.app`
 
-### Шаг 3 — Добавить переменные окружения в Vercel
-В панели проекта: **Settings → Environment Variables**
+### 3. Добавить переменные окружения
+Vercel → проект → **Settings → Environment Variables**
 
-| Переменная | Значение |
-|---|---|
-| `VITE_DADATA_TOKEN` | Ваш токен Dadata |
-| `VITE_APPS_SCRIPT_URL` | URL Apps Script (см. ниже) |
+| Имя | Значение | Окружение |
+|-----|----------|-----------|
+| `DADATA_TOKEN` | токен с dadata.ru | Production, Preview |
+| `APPS_SCRIPT_URL` | URL Apps Script | Production, Preview |
 
-После добавления переменных — **Redeploy**.
+После добавления — **Deployments → последний деплой → Redeploy**.
 
-### Шаг 4 — Подключить домен bee-net.ru
-1. Vercel → проект → **Settings → Domains**
-2. Добавить `bee-net.ru`
-3. В DNS-панели вашего регистратора добавить записи:
+### 4. Подключить домен bee-net.ru
+1. Vercel → проект → **Settings → Domains** → Add → `bee-net.ru`
+2. В панели DNS вашего регистратора:
    ```
    A     @    76.76.21.21
    CNAME www  cname.vercel-dns.com
    ```
-4. Подождать ~10 минут — HTTPS включится автоматически
+3. ~10 минут → HTTPS включится автоматически
 
 ---
 
-## Подключение Google Sheets (приём заявок)
+## 🔄 Как обновить сайт после изменений
 
-### Шаг 1 — Создать таблицу
-1. Открыть [Google Sheets](https://sheets.google.com)
-2. Создать новую таблицу, назвать **«Сайт Билайн»**
-3. В первой строке добавить заголовки:
-   ```
-   Дата | Город | Улица | Квартира | Телефон | Тариф | Источник
-   ```
+Любое изменение кода → Vercel автоматически пересобирает сайт:
 
-### Шаг 2 — Создать Apps Script
-1. В таблице: **Расширения → Apps Script**
-2. Удалить всё и вставить:
+```bash
+# 1. Внесите изменения в файлы
 
-```javascript
-function doPost(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const d = e.parameter;
-  sheet.appendRow([
-    d.timestamp,
-    d.city,
-    d.street,
-    d.apt,
-    d.phone,
-    d.tariff,
-    d.source
-  ]);
-  return ContentService
-    .createTextOutput(JSON.stringify({ result: 'ok' }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+# 2. Закоммитьте
+git add .
+git commit -m "описание изменений"
+
+# 3. Запушьте — Vercel сам обнаружит и задеплоит (~1 минута)
+git push
 ```
 
-3. Нажать **Сохранить** (Ctrl+S)
-4. **Развернуть → Новое развёртывание**
-   - Тип: **Веб-приложение**
-   - Выполнять как: **Я (ваш аккаунт)**
-   - Доступ: **Все**
-5. Скопировать URL вида `https://script.google.com/macros/s/ABC.../exec`
-6. Вставить в `.env` как `VITE_APPS_SCRIPT_URL=...`
+Vercel следит за веткой `main`. Каждый `git push` = новый деплой.
+
+**Посмотреть статус деплоя:** vercel.com → проект → вкладка **Deployments**
 
 ---
 
-## Получение токена Dadata (подсказки адреса)
+## Подключение Google Sheets
 
-1. Зарегистрироваться на [dadata.ru](https://dadata.ru) (бесплатно)
+### Шаг 1 — Создать таблицу
+1. [sheets.google.com](https://sheets.google.com) → создать таблицу
+2. Назвать: **«Сайт Билайн»**
+3. Первая строка заполнится автоматически скриптом
+
+### Шаг 2 — Apps Script
+1. В таблице: **Расширения → Apps Script**
+2. Удалить всё → вставить содержимое файла `google-apps-script.js`
+3. **Сохранить** (Ctrl+S)
+4. **Развернуть → Новое развёртывание**
+   - Тип: **Веб-приложение**
+   - Выполнять как: **Я**
+   - Доступ: **Все**
+5. Скопировать URL (`https://script.google.com/macros/s/.../exec`)
+
+### Шаг 3 — Добавить URL в Vercel
+Vercel → Settings → Environment Variables → `APPS_SCRIPT_URL` = скопированный URL → **Save** → **Redeploy**
+
+### Проверка
+Откройте URL скрипта в браузере — должен вернуть:
+```json
+{"status":"ok","message":"bee-net script is running"}
+```
+
+---
+
+## Dadata (подсказки адреса)
+
+1. [dadata.ru](https://dadata.ru) → зарегистрироваться (бесплатно)
 2. **Настройки → API-ключи → Токен для подсказок**
-3. Скопировать токен → вставить в `.env` как `VITE_DADATA_TOKEN=...`
+3. Vercel → Environment Variables → `DADATA_TOKEN` = токен → Redeploy
 
-Бесплатный план: **10 000 запросов/день** — более чем достаточно.
+**Бесплатный план:** 10 000 запросов/день.
+
+Запросы идут через серверную функцию `/api/dadata` — токен не виден в браузере.
 
 ---
 
 ## Админ-панель
 
-- Открыть: кнопка **⚙️ Управление** (правый нижний угол) или **Ctrl+Shift+A**
-- Пароль по умолчанию: `admin2024`
-- Меняется в панели: вкладка **🔑 Пароль**
-
-Что можно редактировать:
-- Контакты, телефоны, Telegram
-- Текст главного экрана
-- Все тарифы: цена, промо-цена, условия
-- Пароль администратора
+| | |
+|---|---|
+| Открыть | Кнопка ⚙️ (правый нижний угол) или `Ctrl+Shift+A` |
+| Пароль по умолчанию | `admin2024` |
+| Что редактируется | Контакты, заголовок, все тарифы, пароль |
+| Где хранится | `localStorage` браузера |
 
 ---
 
@@ -132,27 +135,25 @@ function doPost(e) {
 
 ```
 bee-net/
-├── index.html              # Точка входа + SEO мета-теги
+├── api/
+│   ├── dadata.js          ← прокси к Dadata (обходит CORS)
+│   └── submit.js          ← прокси к Google Sheets
+├── index.html             ← SEO, мета-теги
 ├── vite.config.js
-├── vercel.json             # SPA routing для Vercel
-├── .env.example            # Шаблон переменных окружения
+├── vercel.json            ← SPA routing
+├── .env.example
+├── google-apps-script.js  ← скрипт для Google Таблицы
 └── src/
-    ├── main.jsx            # ReactDOM.createRoot
-    ├── App.jsx             # Корневой компонент
-    ├── data/
-    │   └── defaults.js     # Все тарифы и контент (редактируется через Admin)
+    ├── App.jsx
+    ├── data/defaults.js   ← все тарифы и контент
     ├── hooks/
-    │   ├── useData.js      # localStorage: загрузка/сохранение данных
-    │   └── useDadata.js    # Dadata API: подсказки адресов
-    ├── styles/
-    │   └── global.css      # Глобальные стили, CSS-переменные
+    │   ├── useData.js     ← localStorage
+    │   └── useDadata.js   ← вызов /api/dadata
+    ├── styles/global.css
     └── components/
-        ├── Nav.jsx / .module.css
-        ├── Hero.jsx / .module.css
-        ├── Why.jsx / .module.css
-        ├── Tariffs.jsx / .module.css
-        ├── AddressInput.jsx        # Поле с подсказками Dadata
-        ├── CheckSection.jsx / .module.css
-        ├── Contact.jsx / .module.css
-        └── AdminPanel.jsx          # Login + Panel
+        ├── Nav, Hero, Why, Tariffs, Contact
+        ├── AddressInput.jsx   ← поле улицы с Dadata
+        ├── PhoneInput.jsx     ← маска +7 (999) 999-99-99
+        ├── CheckSection.jsx   ← форма заявки
+        └── AdminPanel.jsx
 ```

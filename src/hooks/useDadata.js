@@ -1,8 +1,7 @@
 import { useRef } from 'react'
 
-// Получите токен бесплатно на dadata.ru
-// После регистрации: Настройки → API-ключи → Токен для подсказок
-const DADATA_TOKEN = import.meta.env.VITE_DADATA_TOKEN || ''
+// Запросы идут через наш Vercel-прокси /api/dadata
+// → никаких CORS-проблем, токен спрятан на сервере
 
 export function useDadata() {
   const timer = useRef(null)
@@ -10,31 +9,22 @@ export function useDadata() {
   const getSuggestions = (query) =>
     new Promise((resolve) => {
       clearTimeout(timer.current)
-      if (!query || query.length < 3 || !DADATA_TOKEN) {
+
+      if (!query || query.trim().length < 3) {
         resolve([])
         return
       }
+
       timer.current = setTimeout(async () => {
         try {
-          const res = await fetch(
-            'https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address',
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Token ${DADATA_TOKEN}`,
-              },
-              body: JSON.stringify({
-                query,
-                count: 6,
-                locations: [
-                  { region: 'Москва' },
-                  { region: 'Московская область' },
-                ],
-              }),
-            }
-          )
+          const res = await fetch('/api/dadata', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query: query.trim(), count: 6 }),
+          })
+
           if (!res.ok) { resolve([]); return }
+
           const data = await res.json()
           resolve((data.suggestions || []).map((s) => s.value))
         } catch {
